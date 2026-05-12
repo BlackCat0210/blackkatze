@@ -4,23 +4,23 @@ import Footer from "@/components/Footer";
 const socials = [
   {
     name: "Twitch",
-    stat: "Live Followers",
-    value: "12.4K",
+    value: "Live Streaming",
+    link: "https://www.twitch.tv/blackkatze0210",
   },
   {
     name: "YouTube",
-    stat: "Subscribers",
-    value: "8.9K",
+    value: "Video Content",
+    link: "https://www.youtube.com/@BlackKatze0210",
   },
   {
     name: "Instagram",
-    stat: "Followers",
-    value: "15.2K",
+    value: "Creative Showcase",
+    link: "https://www.instagram.com/blackkatze0210",
   },
   {
     name: "Discord",
-    stat: "Community Members",
-    value: "2.3K",
+    value: "Community Hub",
+    link: "https://discord.gg/XAY7s3ftHW",
   },
 ];
 
@@ -42,58 +42,65 @@ export default function SocialPage() {
           </p>
 
           <h1 className="text-6xl font-bold mb-6">
-            BLACKKATZE
+            BLACKKATZE0210
           </h1>
 
-          <p className="text-zinc-400 max-w-2xl text-lg">
-            Explore platforms, collaborations, partnerships and the
-            growing digital ecosystem behind BlackKatze.
+          <p className="text-zinc-400 max-w-3xl text-lg leading-relaxed">
+            Gaming, design and creative experimentation with personality.
+            Built around authentic content, curiosity, humor and the idea
+            that if everything seems too smooth, something interesting is
+            probably about to happen.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
 
           {socials.map((social) => (
-            <div
+            <a
               key={social.name}
+              href={social.link}
+              target="_blank"
+              rel="noopener noreferrer"
               className="border border-zinc-800 rounded-2xl p-8 hover:border-green-400 hover:scale-[1.03] hover:shadow-[0_0_35px_rgba(57,255,20,0.15)] transition duration-300"
             >
               <h2 className="text-2xl font-semibold mb-6">
                 {social.name}
               </h2>
 
-              <p className="text-zinc-500 mb-2">
-                {social.stat}
-              </p>
-
-              <p className="text-4xl font-bold text-green-400">
+              <p className="text-zinc-500 mb-4">
                 {social.value}
               </p>
-            </div>
+
+              <p className="text-green-400 font-semibold">
+                Visit Platform →
+              </p>
+            </a>
           ))}
 
         </div>
 
         <section className="mt-28 border border-zinc-800 rounded-2xl p-12">
           <h2 className="text-3xl font-bold mb-4">
-            Sponsoring & Partnerships
+            Partnerships
           </h2>
 
           <p className="text-zinc-400 mb-8">
-            Open for creative collaborations, innovative campaigns
-            and long-term strategic partnerships.
+            Currently open for authentic collaborations, creative
+            campaigns and long-term partnerships with brands that
+            value personality, innovation and real engagement.
           </p>
 
           <Link
-            href="/"
+            href="/contact"
             className="px-8 py-4 bg-green-400 text-black rounded-xl font-semibold"
           >
-            Contact BlackKatze
+            Work with BlackKatze
           </Link>
         </section>
 
+        <Footer />
+
       </section>
-      <Footer />
     </main>
   );
 }
