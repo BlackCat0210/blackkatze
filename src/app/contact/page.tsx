@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Footer from "@/components/Footer";
 
@@ -59,36 +61,73 @@ export default function ContactPage() {
 
           </div>
 
-          <form className="grid gap-6 border border-zinc-800 rounded-3xl p-10 bg-zinc-950">
+          <form
+            className="grid gap-6 border border-zinc-800 rounded-3xl p-10 bg-zinc-950"
+            onSubmit={async (e) => {
+              e.preventDefault();
+
+              const form = e.currentTarget;
+              const formData = new FormData(form);
+
+              const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  company: formData.get("company"),
+                  person: formData.get("person"),
+                  email: formData.get("email"),
+                  type: formData.get("type"),
+                  budget: formData.get("budget"),
+                  message: formData.get("message"),
+                }),
+              });
+
+              if (response.ok) {
+                alert("Request sent successfully.");
+                form.reset();
+              } else {
+                alert("Sending failed.");
+              }
+            }}
+          >
 
             <input
+              name="company"
               type="text"
               placeholder="Company / Brand"
               className="bg-zinc-900 rounded-xl p-5"
             />
 
             <input
+              name="person"
               type="text"
               placeholder="Contact Person"
               className="bg-zinc-900 rounded-xl p-5"
             />
 
             <input
+              name="email"
               type="email"
               placeholder="Business Email"
               className="bg-zinc-900 rounded-xl p-5"
             />
 
-            <select className="bg-zinc-900 rounded-xl p-5">
-              <option>Partnership Type</option>
+            <select
+              name="type"
+              className="bg-zinc-900 rounded-xl p-5"
+            >
               <option>Sponsorship</option>
               <option>Creative Campaign</option>
               <option>Affiliate Partnership</option>
               <option>Long-term Collaboration</option>
             </select>
 
-            <select className="bg-zinc-900 rounded-xl p-5">
-              <option>Estimated Budget</option>
+            <select
+              name="budget"
+              className="bg-zinc-900 rounded-xl p-5"
+            >
               <option>Under €500</option>
               <option>€500–2000</option>
               <option>€2000–5000</option>
@@ -96,6 +135,7 @@ export default function ContactPage() {
             </select>
 
             <textarea
+              name="message"
               rows={7}
               placeholder="Tell me about your vision..."
               className="bg-zinc-900 rounded-xl p-5"
@@ -112,6 +152,7 @@ export default function ContactPage() {
         </div>
 
       </section>
+
       <Footer />
     </main>
   );
