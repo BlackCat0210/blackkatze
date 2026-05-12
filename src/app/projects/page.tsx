@@ -2,11 +2,41 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 
 const projects = [
-  "Cosplay",
-  "PC Building",
-  "Crafting / DIY",
-  "Car Projects",
-  "Illustration / Art",
+  {
+    title: "Legion Cosplay",
+    status: "Completed",
+    desc: "Dead by Daylight cosplay project fully realized and showcased.",
+  },
+  {
+    title: "Trapper Cosplay",
+    status: "Planned",
+    desc: "Upcoming build with detailed horror-inspired craftsmanship.",
+  },
+  {
+    title: "Bloodpoint Resin Craft",
+    status: "Active",
+    desc: "Epoxy resin recreations of Dead by Daylight bloodpoints in multiple styles.",
+  },
+  {
+    title: "Hyundai i20N Custom Wrap",
+    status: "In Progress",
+    desc: "Custom visual design with playful modifications and aesthetic detailing.",
+  },
+  {
+    title: "Feng Min Illustration",
+    status: "Completed",
+    desc: "Detailed character artwork inspired by Dead by Daylight.",
+  },
+  {
+    title: "Landscape Artwork",
+    status: "Completed",
+    desc: "Digital environmental concept exploration.",
+  },
+  {
+    title: "PC Build",
+    status: "Planning",
+    desc: "A fully custom BlackKatze performance setup currently in concept phase.",
+  },
 ];
 
 export default function ProjectsPage() {
@@ -23,17 +53,16 @@ export default function ProjectsPage() {
 
         <div className="mt-12 mb-20">
           <p className="text-green-300 tracking-[0.35em] uppercase text-sm mb-4">
-            Creative Projects
+            Creative Showcase
           </p>
 
           <h1 className="text-6xl font-bold mb-6">
-            Build. Create. Inspire.
+            Build. Craft. Imagine.
           </h1>
 
-          <p className="text-zinc-400 max-w-2xl text-lg">
-            A showcase of imagination brought into reality —
-            through design, experimentation, craftsmanship
-            and creative expression.
+          <p className="text-zinc-400 max-w-3xl text-lg">
+            A growing collection of ideas brought to life through
+            craftsmanship, experimentation and creative obsession.
           </p>
         </div>
 
@@ -41,46 +70,28 @@ export default function ProjectsPage() {
 
           {projects.map((project) => (
             <div
-              key={project}
-              className="rounded-3xl p-10 bg-linear-to-br from-zinc-900 via-zinc-800 to-emerald-950/30 border border-zinc-700 hover:border-green-300 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(57,255,20,0.12)] transition duration-300 min-h-[240] flex items-end backdrop-blur-sm"
+              key={project.title}
+              className="rounded-3xl p-10 bg-linear-to-br from-zinc-900 via-zinc-800 to-emerald-950/30 border border-zinc-700 hover:border-green-300 hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(57,255,20,0.12)] transition duration-300 backdrop-blur-sm"
             >
-              <h2 className="text-3xl font-semibold">
-                {project}
+              <p className="text-green-400 text-sm mb-4 tracking-widest uppercase">
+                {project.status}
+              </p>
+
+              <h2 className="text-3xl font-semibold mb-6">
+                {project.title}
               </h2>
+
+              <p className="text-zinc-400 leading-relaxed">
+                {project.desc}
+              </p>
             </div>
           ))}
 
         </div>
 
-        <section className="mt-28 rounded-3xl border border-zinc-800 p-12 bg-linear-to-br from-zinc-900/80 to-emerald-950/20 backdrop-blur-sm">
-          <h2 className="text-3xl font-bold mb-4">
-            Follow the Journey
-          </h2>
-
-          <p className="text-zinc-400 mb-8">
-            Discover behind-the-scenes progress, updates and
-            detailed project stories across social and blog content.
-          </p>
-
-          <div className="flex gap-4 flex-wrap">
-            <Link
-              href="/social"
-              className="px-8 py-4 bg-green-400 text-black rounded-xl font-semibold"
-            >
-              Social
-            </Link>
-
-            <Link
-              href="/blog"
-              className="px-8 py-4 border border-zinc-700 rounded-xl"
-            >
-              Blog
-            </Link>
-          </div>
-        </section>
+        <Footer />
 
       </section>
-      <Footer />
     </main>
   );
 }
